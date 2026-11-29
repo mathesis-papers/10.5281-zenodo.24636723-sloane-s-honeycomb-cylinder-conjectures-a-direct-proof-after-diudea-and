@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "sloane329512",
-  "version": 2,
-  "repository_url": "https://github.com/mathesis-papers/sloane329512",
-  "site_url": "https://papers.trureturing.org/sloane329512/",
   "doi": "10.5281/zenodo.24636724",
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/sloane329512",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/sloane329512/",
   "slides": [],
-  "visualizations": []
+  "version": 2,
+  "visualizations": [],
+  "work": "sloane329512"
 }
