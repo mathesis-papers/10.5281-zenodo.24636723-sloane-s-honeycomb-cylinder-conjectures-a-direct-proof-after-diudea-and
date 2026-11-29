@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:sloane329512:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "13f4288c2940bd2aa4020cec789956b9265769f5",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/13f4288c2940bd2aa4020cec789956b9265769f5/D5/S3/StatisticalMechanics/HoneycombCylinderCoordination.lean#L647"
+      },
+      "lineage": "collected:sloane329512:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "sloane329512",
+      "scope": "in_scope",
+      "statement": "For every $m\\ge1$ and integer $r\\ge0$, the shell sizes are\n\\[\nc_m(r)=\\begin{cases}\n1 & r=0,\\\\\n3r & 1\\le r<m,\\\\\n3m-q-1 & r=m,\\\\\n2m & r>m.\n\\end{cases}\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sloane's honeycomb-cylinder conjectures: a direct proof after Diudea and Zhang et al.",
+      "toolchain": null,
+      "version": 2,
+      "work": "sloane329512"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:sloane329512:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "13f4288c2940bd2aa4020cec789956b9265769f5",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/13f4288c2940bd2aa4020cec789956b9265769f5/D5/S3/StatisticalMechanics/HoneycombCylinderCoordination.lean#L647"
+      },
+      "lineage": "collected:sloane329512:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "sloane329512",
+      "scope": "in_scope",
+      "statement": "Write $G_m(x)=\\sum_{r\\ge0}c_m(r)x^r$ in $\\mathbb Z[[x]]$. For $n\\ge1$,\n\\begin{equation}\nG_{2n}(x)=\\frac{1}{1-x}\\left(1+2x+\n3x^2\\frac{1-x^{2n-2}}{1-x}-(n-2)x^{2n}-(n-1)x^{2n+1}\\right).\n\\end{equation}\nand\n\\begin{equation}\nG_{2n+1}(x)=\\frac{1}{1-x}\\left(1+2x+\n3x^2\\frac{1-x^{2n-1}}{1-x}-(n-2)x^{2n+1}-nx^{2n+2}\\right).\n\\end{equation}\nAt $n=0$, the latter rational expression simplifies to $(1+x)/(1-x)=G_1(x)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sloane's honeycomb-cylinder conjectures: a direct proof after Diudea and Zhang et al.",
+      "toolchain": null,
+      "version": 2,
+      "work": "sloane329512"
+    }
+  ]
+}

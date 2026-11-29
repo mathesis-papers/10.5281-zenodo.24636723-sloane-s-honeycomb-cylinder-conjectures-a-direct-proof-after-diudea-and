@@ -1,0 +1,300 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Sloane's honeycomb-cylinder conjectures: a direct proof after Diudea and Zhang et al.},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Graph distances and coordination sequences; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{Sloane's honeycomb-cylinder conjectures:\\a direct proof after Diudea and Zhang et al.}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\
+\small ChronoAI Pte Ltd, Singapore}
+\date{26 November 2026\\[2pt]
+\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+\enspace\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a direct proof of N. J. A. Sloane's generating-function conjectures
+in OEIS A329512 (revision 40, Formula lines 14--16) and A329515 (revision
+32, Formula lines 16--18), which follow from torus distance counts of Diudea
+(2002, Eq.~8) and Zhang, Xu and Yang (2006, \S3.2), respectively. Counting
+the overlap of a planar distance ball with its translate gives, for width $m$,
+the distance-$r$ shell has size $3r$ for $1\le r<m$, size
+$3m-\lfloor m/2\rfloor-1$ at $r=m$, and size $2m$ thereafter.
+\end{abstract}
+
+\section{The cylinder and the formula}
+The honeycomb graph has vertices $A(i,j)$ and $B(i,j)$ for $(i,j)\in\mathbb Z^2$.
+The neighbours of $A(i,j)$ are $B(i,j)$, $B(i-1,j)$ and $B(i,j-1)$.
+For an integer $m\ge1$, put $p=\lceil m/2\rceil$ and $q=\lfloor m/2\rfloor$.
+Form the cylinder by identifying each vertex with its translates by integer
+multiples of $(p,q)$, preserving its label. Two classes are adjacent if
+representatives are adjacent in the plane. An embedding takes the lattice
+steps to be $(\sqrt3/2,3/2)$ and $(-\sqrt3/2,3/2)$, and the offset from $A(i,j)$
+to $B(i,j)$ to be $(0,1)$. The gluing vector has vertical displacement $3m/2$
+and horizontal displacement zero for even $m$ and half a hexagon width for
+odd $m$, as in Sloane's illustrations \cite{illustration,odd}. The planar graph
+distance between the identified $A$-vertices is $2m$ by the distance formula
+below. Let $c_m(r)$ count vertices at distance $r$ from the class of $A(0,0)$.
+The OEIS entries give MAGMA certificates for finitely many widths and cite
+Goodman-Strauss and Sloane's trunks-and-branches method \cite{coloring}; the
+overlap count gives one argument for every width in both entries.
+
+\begin{theorem}\label{thm:main}
+For every $m\ge1$ and integer $r\ge0$, the shell sizes are
+\[
+c_m(r)=\begin{cases}
+1 & r=0,\\
+3r & 1\le r<m,\\
+3m-q-1 & r=m,\\
+2m & r>m.
+\end{cases}
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:generating}
+Write $G_m(x)=\sum_{r\ge0}c_m(r)x^r$ in $\mathbb Z[[x]]$. For $n\ge1$,
+\begin{equation}\label{eq:gf}
+G_{2n}(x)=\frac{1}{1-x}\left(1+2x+
+3x^2\frac{1-x^{2n-2}}{1-x}-(n-2)x^{2n}-(n-1)x^{2n+1}\right).
+\end{equation}
+and
+\begin{equation}\label{eq:odd}
+G_{2n+1}(x)=\frac{1}{1-x}\left(1+2x+
+3x^2\frac{1-x^{2n-1}}{1-x}-(n-2)x^{2n+1}-nx^{2n+2}\right).
+\end{equation}
+At $n=0$, the latter rational expression simplifies to $(1+x)/(1-x)=G_1(x)$.
+\end{corollary}
+
+\section{Comparison with torus distance formulas}
+In the notation of Xu, Chen, Zhang and Tu \cite[\S2 and p.~422]{xu},
+$H(P,m,t)$ has lattice periods $(P,-P)$ and $(m+t,-t)$ in the coordinates
+of \S1: a horizontal hexagon step is $(1,-1)$ and the slanted side shifts
+by $m$ steps of $(1,0)$ before the twist of $t$ horizontal steps. With
+$t=P-\lceil m/2\rceil$, subtracting the horizontal period from the latter
+vector gives $(\lfloor m/2\rfloor,\lceil m/2\rceil)$; swapping coordinates
+gives the cylinder period of \S1. For fixed $m,r$ and sufficiently large
+$P$, the torus and cylinder have the same ball of radius $r$ at the root:
+each point of the torus ball has a lift in the cylinder ball, and two such
+lifts cannot differ by a nonzero multiple of the long period. Indeed the
+integer height $q i-p j$ is invariant under $(p,q)$, changes by at most $p$
+per edge, and changes by $mP$ under the long period.
+
+For even $m$, this is Diudea's $VC6_{m,2P}$, whose rooted polynomial
+\cite[p.~112, Eq.~(8)]{diudea} gives the shell counts in Theorem~\ref{thm:main}
+below the long wrap. Xu et al. reproduce this case in
+\cite[p.~423, Cor.~4.1]{xu}. For odd $m=2n+1$, take $t=P-n-1$.
+For large $P$, this is the fifth case of \cite[p.~421, Thm.~3.1]{xu},
+derived from the layer distances of Zhang, Xu and Yang
+\cite[p.~163, Subcase 5.1]{zhang}. Divide the torus Hosoya polynomial by
+$Pm$ as in \cite[Eq.~(5)]{xu} and add $1$ for the root. In its numerator
+over $(1-x)^2$, the terms that survive coefficientwise as $P$ increases are
+\[
+(1-x)^2+3x-(1+x)^2x^m+n(x^2-1)x^m+x^{m+2}.
+\]
+This is exactly $(1-x)^2$ times \eqref{eq:odd}, with the width-one case
+understood as a path. Thus the torus results already imply both series;
+the proof below stays on the cylinder and explains the seam term directly.
+
+\section{Proof by counting overlap}
+\paragraph{Planar distances.}
+The two-edge moves between distinct $A$-vertices change the coordinates by
+$\pm(1,0)$, $\pm(0,1)$ or $\pm(1,-1)$. Each move changes each of $i,j,i+j$
+by at most one. If $i,j$ have the same sign, take $|i|+|j|$ axis moves;
+otherwise use $\min(|i|,|j|)$ diagonal moves and then finish along the axis
+with the remaining displacement. These paths attain the lower bound, so the
+distance to $A(i,j)$ is $2\max(|i|,|j|,|i+j|)$.
+
+The distance to $B(i,j)$ is at most $2k+1$, for an integer $k\ge0$, precisely
+when one of $A(i,j),A(i+1,j),A(i,j+1)$ has distance at most $2k$. Write
+$s=i+j$. The union of these three conditions is
+\begin{equation}\label{eq:bball}
+-k-1\le i,j\le k,\qquad -k-1\le s\le k.
+\end{equation}
+Necessity follows from the $A$-distance formula. For sufficiency, if one
+coordinate is $-k-1$, increment it. The other cannot equal $-k-1$, and
+$s\le-1$ before the increment, so the new pair satisfies all the $A$ bounds.
+If both coordinates are already at least $-k$ but $s=-k-1$, increment either
+coordinate that is below $k$. In all other cases the pair already satisfies
+the $A$ bounds. This proves \eqref{eq:bball}.
+
+\paragraph{Projection to the cylinder.}
+A walk of the cylinder lifts from $A(0,0)$ because translations are graph
+automorphisms: for each edge, translate an adjacent pair so that its first
+vertex is the current lift. Conversely a planar walk projects to the cylinder.
+Thus the cylinder ball for each label is the projection of the planar ball
+for that label. For $r\ge0$ put $a=\lceil r/2\rceil$, $b=\lfloor r/2\rfloor$
+and let $P_r$ be the integer pairs with $-a\le i,j,i+j\le b$. This is the
+planar ball restricted to label $A$ for even $r$ and label $B$ for odd $r$.
+Set $P_{-1}=\varnothing$. On each orbit under translation by $v=(p,q)$,
+the points in $P_r$ are consecutive, since each defining inequality
+restricts the translate index to an interval. An orbit with $\ell>0$ points
+therefore contributes $\ell-1$ points to $P_r\cap(P_r+v)$. Writing $I_r$
+for this intersection's cardinality (and $I_{-1}=0$), the projected ball for
+the given label has $|P_r|-I_r$ vertices. The other label does not change at
+radius $r$, so at $r\ge1$ the cylinder shell is the planar shell minus
+$I_r-I_{r-2}$.
+
+\paragraph{Planar shells.}
+On a diagonal $s=i+j$ of $P_r$, the number of possible $i$ is
+$r+1-|s+a-b|$ for $-a\le s\le b$. For $r\ge2$, the two end diagonals
+contribute $a+1$ and $b+1$ points, respectively, and each of the $r-1$
+interior diagonals gains two points over $P_{r-2}$. The shell size is thus
+$3r$. At $r=1$ the two diagonal counts are $1$ and $2$ and $P_{-1}$ is empty.
+
+\paragraph{Overlap along the diagonals.}
+In the intersection the sum $s$ lies in $[m-a,b]$, so $I_r=0$ for $r<m$.
+For $r\ge m$, the coordinate bounds are $p-a\le i\le b$ and
+$q-a\le j\le b$. On a diagonal, intersect the first interval with
+$[s-b,s-q+a]$. The result is nonempty: the sums possible in the coordinate
+box range from $m-2a$ to $2b$, containing $[m-a,b]$. Write $[z]_+=\max(z,0)$,
+$u=s+a-b$, and $T(z)=[z]_+([z]_++1)/2$ for integer $z$. The slice has
+\[
+r-p+1-[q-u]_+-[u-p]_+
+\]
+points, for $m-b\le u\le a$. Since $a,b\ge q$ and $p\ge q$, the positive
+parts sum to $T(b-p)$ and $T(a-p)$ respectively. With $h=r-m$ this gives
+\begin{equation}\label{eq:overlap}
+I_r=(h+1)(q+h+1)-T(b-p)-T(a-p).
+\end{equation}
+At $h=0$ the two triangular terms vanish, so $I_m=q+1$. At $h=1$ their
+sum is one if $m$ is even and zero if $m$ is odd, so $I_{m+1}=m+3$.
+For $h\ge2$ both $a,b$ decrease by one when $r$ decreases by two,
+and $a,b\ge p$. The product term in \eqref{eq:overlap} changes by
+$2q+4h$, and the triangular terms change by $(a-p)+(b-p)=r-2p$.
+Hence $I_r-I_{r-2}=m+3h$. Subtracting these overlaps from the planar shells
+gives Theorem~\ref{thm:main}, including the constant tail $2m$ from radius
+$m+1$ onward. The radius-zero shell consists of the origin.
+\hfill$\square$
+
+\begin{proof}[Proof of Corollary~\ref{cor:generating}]
+For $m\ge2$, the coefficients of $(1-x)G_m(x)$ are $1$ at radius zero, $2$
+at radius one, $3$ from radius $2$ to $m-1$, $2-q$ at radius $m$,
+and $q+1-m$ at radius $m+1$, with zero coefficients thereafter. Summing the
+finite geometric progression gives \eqref{eq:gf} and \eqref{eq:odd}.
+At $m=1$ the count is $2$ for every positive radius, giving the stated
+specialization directly.
+\end{proof}
+
+\paragraph{Fixed rows and the Cayley description.}
+The formulas give the rows linked separately in the entries: A113311,
+A329513 and A329514 for widths $2,4,6$, and A040000, A329516, A329517 and
+A329771 for widths $1,3,5,7$, respectively. For example, the width-four
+row gives the decimal $0.13699\overline{8}=123299/900000$ in A329513. For
+width six, the exponential generating function is $12e^x$ plus the
+polynomial $\sum_{r=0}^{6}(c_6(r)-12)x^r/r!$; the corrections are
+$-11,-9,-6,-3,0,3,2$, giving Spezia's expression in A329514.
+The constant tail begins one
+radius after the seam radius, except at width $1$ or $2$ where the seam
+count already equals the tail. The Cayley description in both entries also
+follows directly: let $L=\mathbb Z^2/\langle(p,q)\rangle$ and use the group
+$L\rtimes\{0,1\}$ with multiplication
+$(z,\epsilon)(w,\eta)=(z+(-1)^\epsilon w,\epsilon+\eta\bmod 2)$.
+Right multiplication by the three involutions $(0,1),(-e_1,1),(-e_2,1)$,
+where $e_1,e_2$ are the coordinate classes in $L$, gives the edges defined
+above (duplicate generators give one edge). Thus the sphere and group
+growth series agree.
+
+In the even-width entry's printed program \cite[lines 49--60]{oeis},
+write $U=SR$ and $V=ST$. The relation $RST=TSR$ says $UV=VU$;
+conjugation by $S$ inverts $U$ and $V$. Conversely these relations
+give the three involutions via $R=SU$ and $T=SV$. Thus $U,V$ are the
+two lattice translations before the final relator is imposed, and
+$STSR=VU$ is the diagonal translation. For width $2n$ the final relator
+is $(STSR)^n$, rather than $(STSR)^{2n}$, which gives width $4n$. The
+displayed coefficient list starting $1,3,6,9,12,15,14,12$ is the width-six
+row, not the width-four row. In the odd-width entry, $(STSR)^nSR$
+is the required translation $(n+1,n)$ in the $U,V$ coordinates.
+The parallel-cut entry A329508 gives a separate trunks-and-branches proof
+\cite[Formula and row illustrations]{parallel}; the square-grid entries
+A329501 and A329504 concern different graphs.
+
+\paragraph{Formal statements.}
+In Lean, the even-width
+\href{https://github.com/the-omega-institute/trureturing/blob/13f4288c2940bd2aa4020cec789956b9265769f5/D5/S3/StatisticalMechanics/HoneycombCylinderCoordination.lean#L647}{\texttt{result}}
+and odd-width
+\href{https://github.com/the-omega-institute/trureturing/blob/c1938e29dc5ffac04e065367b179487fb4cd9744/D5/S3/StatisticalMechanics/HoneycombOddCylinderCoordination.lean#L450}{\texttt{result}}
+prove \eqref{eq:gf} and \eqref{eq:odd}, respectively, multiplied by
+$(1-x)^2$ (including the odd case $n=0$ after simplification). Their
+\texttt{count\_formula} lemmas give the respective
+\href{https://github.com/the-omega-institute/trureturing/blob/13f4288c2940bd2aa4020cec789956b9265769f5/D5/S3/StatisticalMechanics/HoneycombCylinderCoordination.lean#L625}{even}
+and
+\href{https://github.com/the-omega-institute/trureturing/blob/c1938e29dc5ffac04e065367b179487fb4cd9744/D5/S3/StatisticalMechanics/HoneycombOddCylinderCoordination.lean#L431}{odd}
+shell counts. The overlap and Cayley arguments are written proofs. The
+accompanying breadth-first search checks a finite range of widths and radii.
+
+% Optional supporting material:
+% - Give the scope of Lean verification or finite computations where relevant,
+%   with a pinned .lean link or the exact finite domain and method.
+% - Use a comparison/coverage table only when it helps explain several results.
+% - Add acknowledgements, consequences or open questions when they add content.
+% - Use \appendix for lengthy supporting proofs that the main text references.
+
+\begin{thebibliography}{9}
+\raggedright
+% Give checked bibliographic details. Use an actual DOI/arXiv identifier when
+% available, or an ISBN/stable URL with an entry number or version as needed.
+% OEIS entries, MathOverflow questions and problem collections may use URLs.
+\bibitem{oeis} N. J. A. Sloane,
+\emph{Coordination sequences for honeycomb cylinders of width $2n$},
+The On-Line Encyclopedia of Integer Sequences, A329512 (2019),
+\href{https://raw.githubusercontent.com/oeis/oeisdata/77073cc8105b8042be07ec0d885da5ea5960ff3c/seq/A329/A329512.seq}{revision 40}.
+
+\bibitem{illustration} N. J. A. Sloane,
+\href{https://oeis.org/A329512/a329512_2.pdf}{\emph{Illustration for row $n=2$}},
+linked in OEIS A329512.
+
+\bibitem{odd} N. J. A. Sloane,
+\emph{Coordination sequences for honeycomb cylinders of width $2n+1$},
+The On-Line Encyclopedia of Integer Sequences, A329515 (2019),
+\href{https://raw.githubusercontent.com/oeis/oeisdata/2b9c4cd8f7b05f56b7603835abd22b1d0936ea3b/seq/A329/A329515.seq}{revision 32}.
+
+\bibitem{coloring} C. Goodman-Strauss and N. J. A. Sloane,
+\emph{A coloring-book approach to finding coordination sequences},
+Acta Crystallographica Section A \textbf{75} (2019), 121--134.
+\href{https://doi.org/10.1107/S2053273318014481}{doi:10.1107/S2053273318014481}.
+
+\bibitem{parallel} N. J. A. Sloane,
+\emph{Coordination sequences for parallel-cut honeycomb cylinders}, The
+On-Line Encyclopedia of Integer Sequences, A329508 (2019), revision 53,
+\url{https://oeis.org/A329508}.
+
+\bibitem{diudea} M. V. Diudea, \emph{Hosoya polynomial in tori},
+MATCH Commun. Math. Comput. Chem. \textbf{45} (March 2002), 109--122.
+\href{https://match.pmf.kg.ac.rs/electronic_versions/Match45/match45_109-122.pdf}{Publisher PDF}.
+
+\bibitem{zhang} H. Zhang, S. Xu and Y. Yang, \emph{Wiener index of toroidal
+polyhexes}, MATCH Commun. Math. Comput. Chem. \textbf{56} (2006), 153--168.
+\href{https://match.pmf.kg.ac.rs/electronic_versions/Match56/n1/match56n1_153-168.pdf}{Publisher PDF}.
+
+\bibitem{xu} S.-J. Xu, H.-Y. Chen, Q.-X. Zhang and L. Tu,
+\emph{Hosoya polynomials of twisted toroidal polyhexes}, Ars Combin.
+\textbf{114} (2014), 417--425.
+\href{https://combinatorialpress.com/article/ars/Volume%20114/volume-114-paper-39.pdf}{Publisher PDF}.
+\end{thebibliography}
+% Alternatively replace the thebibliography environment above with BibTeX:
+% \bibliographystyle{amsplain}
+% \bibliography{references}
+
+\end{document}

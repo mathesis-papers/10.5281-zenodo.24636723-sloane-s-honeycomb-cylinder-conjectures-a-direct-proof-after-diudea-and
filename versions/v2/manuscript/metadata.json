@@ -1,0 +1,15 @@
+{
+  "id": "sloane329512",
+  "revision": 2,
+  "problem_ids": ["sloane329512", "sloane329515"],
+  "topic": "The row generating functions for even- and odd-width honeycomb cylinders in OEIS A329512 and A329515",
+  "title": "Sloane's honeycomb-cylinder conjectures: a direct proof after Diudea and Zhang et al.",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We give a direct proof of N. J. A. Sloane's generating-function conjectures in OEIS A329512 (revision 40, Formula lines 14–16) and A329515 (revision 32, Formula lines 16–18), which follow from torus distance counts of Diudea (2002, Eq. 8) and Zhang, Xu and Yang (2006, §3.2), respectively. Counting the overlap of a planar distance ball with its translate gives, for width m, the distance-r shell size 3r for 1 ≤ r < m, size 3m − floor(m/2) − 1 at r = m, and size 2m thereafter.",
+  "summary": "The cylinder series follow from finite torus distance formulas of Diudea and Zhang, Xu and Yang. A direct overlap argument yields both parity cases at once and identifies the correct diagonal relator in the even-width example. The linked Lean declarations prove the two series identities after multiplication by (1−x)²; the corresponding lemmas give the shell counts.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/13f4288c2940bd2aa4020cec789956b9265769f5/D5/S3/StatisticalMechanics/HoneycombCylinderCoordination.lean#L647"
+}
